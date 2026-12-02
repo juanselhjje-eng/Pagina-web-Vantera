@@ -4,6 +4,25 @@
 
   $('#year').textContent = new Date().getFullYear();
 
+  // Balanced reveal motion: content remains visible when reduced motion is preferred.
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.body.classList.add('reveal-ready');
+    const revealTargets = $('.section-heading, .service-card, .solution-card, .process-list > div, .faq-list details, .founder-note, .request-form');
+    revealTargets.forEach((element, index) => {
+      element.classList.add('reveal');
+      element.style.transitionDelay = (index % 3) * 75 + 'ms';
+    });
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealTargets.forEach(element => revealObserver.observe(element));
+  }
+
   const menuToggle = $('.menu-toggle');
   const nav = $('.nav');
   menuToggle.addEventListener('click', () => {
