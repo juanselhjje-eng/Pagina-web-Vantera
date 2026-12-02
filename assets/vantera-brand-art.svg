@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" fill="none">
+<defs>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#240052"/><stop offset=".48" stop-color="#7800ff"/><stop offset="1" stop-color="#17002d"/></linearGradient>
+ <linearGradient id="silver" x1="550" y1="230" x2="765" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#aaa4c6"/></linearGradient>
+ <linearGradient id="purple" x1="760" y1="500" x2="1000" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#3600a6"/><stop offset=".5" stop-color="#7900ff"/><stop offset="1" stop-color="#bd62ff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#7200ff" stop-opacity=".34"/><stop offset="1" stop-color="#7200ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1536" height="1024" fill="#030207"/>
+<ellipse cx="170" cy="5" rx="520" ry="300" fill="url(#glow)"/>
+<path d="M0 0H620C500 82 410 160 270 218 170 260 82 282 0 300V0Z" fill="#16002e"/>
+<path d="M0 0H474C360 103 258 169 133 215 87 232 43 246 0 258V0Z" fill="url(#violet)"/>
+<path d="M0 255C177 210 345 129 474 0" stroke="#9b35ff" stroke-width="3" opacity=".8"/>
+<path d="M1536 676C1400 788 1297 861 1150 911 997 963 818 961 687 1024H1536V676Z" fill="#17002f"/>
+<path d="M1536 706C1392 827 1280 890 1129 934 988 975 827 967 700 1024H1536V706Z" fill="url(#violet)"/>
+<path d="M1536 675C1390 799 1280 866 1127 908 978 950 832 944 688 1024" stroke="#9b35ff" stroke-width="3" opacity=".85"/>
+<path d="M548 222H624C645 222 661 233 674 255L766 430 722 517 548 222Z" fill="url(#silver)"/>
+<path d="M731 517 875 246C883 231 896 222 914 222H990L845 487C834 507 817 517 793 517H731Z" fill="url(#purple)"/>
+<text x="768" y="665" text-anchor="middle" fill="#F7F5FB" font-family="Arial, Helvetica, sans-serif" font-size="119" font-weight="400" letter-spacing="21">VANTERA</text>
+<path d="M281 721H398" stroke="#8b00ff" stroke-width="5"/><path d="M1138 721H1255" stroke="#8b00ff" stroke-width="5"/>
+<text x="768" y="735" text-anchor="middle" fill="#DCD8E8" font-family="Arial, Helvetica, sans-serif" font-size="34" letter-spacing="24">DIGITAL SYSTEMS</text>
+</svg>
