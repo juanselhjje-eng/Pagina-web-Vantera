@@ -34,6 +34,52 @@
     menuToggle.setAttribute('aria-expanded', 'false');
   }));
 
+  // Soft interface sounds are opt-in and generated locally with Web Audio.
+  let soundEnabled = false;
+  let audioContext = null;
+  const soundButton = $('#soundToggle');
+  const playUiTone = (frequency = 520) => {
+    if (!soundEnabled) return;
+    try {
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (audioContext.state === 'suspended') audioContext.resume();
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.35, audioContext.currentTime + 0.055);
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, audioContext.currentTime + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.12);
+      oscillator.connect(gain); gain.connect(audioContext.destination);
+      oscillator.start(); oscillator.stop(audioContext.currentTime + 0.13);
+    } catch (_) { /* Audio is an optional enhancement. */ }
+  };
+  soundButton?.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundButton.setAttribute('aria-pressed', String(soundEnabled));
+    soundButton.querySelector('.sound-label').textContent = soundEnabled ? 'SONIDO ON' : 'SONIDO OFF';
+    if (soundEnabled) playUiTone(660);
+  });
+  document.addEventListener('click', event => {
+    if (event.target.closest('a, button, summary')) playUiTone(480);
+  }, { passive:true });
+
+  // Subtle route transition for internal page navigation.
+  const transition = document.createElement('div');
+  transition.className = 'page-transition';
+  transition.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(transition);
+  $('a[href$=".html"]').forEach(link => {
+    link.addEventListener('click', event => {
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      transition.classList.add('is-active');
+      window.setTimeout(() => { window.location.href = url.href; }, 430);
+    });
+  });
+
   // Dialogs for terms, privacy and cookie details.
   const openModal = id => {
     const modal = document.getElementById(id);
