@@ -7,7 +7,7 @@
   // Balanced reveal motion: content remains visible when reduced motion is preferred.
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.body.classList.add('reveal-ready');
-    const revealTargets = $('.section-heading, .service-card, .solution-card, .process-list > div, .faq-list details, .founder-note, .request-form');
+    const revealTargets = $( '.section-heading, .service-card, .solution-card, .process-list > div, .faq-list details, .founder-note, .request-form' );
     revealTargets.forEach((element, index) => {
       element.classList.add('reveal');
       element.style.transitionDelay = (index % 3) * 75 + 'ms';
