@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 112" fill="none">
+  <defs>
+    <linearGradient id="silver" x1="4" y1="5" x2="54" y2="87" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#9c98ac"/></linearGradient>
+    <linearGradient id="violet" x1="43" y1="87" x2="99" y2="4" gradientUnits="userSpaceOnUse"><stop stop-color="#5b22d6"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#c4a6ff"/></linearGradient>
+  </defs>
+  <path d="M4 5h27l29 53-15 27L4 5Z" fill="url(#silver)"/>
+  <path d="M45 85 84 5h28L68 86c-5 9-12 13-22 13H31l14-14Z" fill="url(#violet)"/>
+  <text x="139" y="61" fill="#F4F2F8" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="600" letter-spacing="8">VANTERA</text>
+  <path d="M142 81h29" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="181" y="85" fill="#B9B5C3" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="7">DIGITAL SYSTEMS</text>
+</svg>
