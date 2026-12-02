@@ -1,0 +1,85 @@
+(() => {
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  $('#year').textContent = new Date().getFullYear();
+
+  const menuToggle = $('.menu-toggle');
+  const nav = $('.nav');
+  menuToggle.addEventListener('click', () => {
+    const opened = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(opened));
+  });
+  $$('.nav a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Dialogs for terms, privacy and cookie details.
+  const openModal = id => {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('[data-close]', modal)?.focus();
+  };
+  const closeModal = modal => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  };
+  $$('[data-open]').forEach(button => button.addEventListener('click', () => openModal(button.dataset.open)));
+  $$('.modal-backdrop').forEach(backdrop => {
+    backdrop.addEventListener('click', event => {
+      if (event.target === backdrop || event.target.closest('[data-close]')) closeModal(backdrop);
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') $$('.modal-backdrop:not([hidden])').forEach(closeModal);
+  });
+
+  // Cookie preference: this site currently sets no analytics or advertising cookies.
+  const cookieKey = 'vantera-cookie-choice-v1';
+  const cookieBanner = $('#cookieBanner');
+  if (!localStorage.getItem(cookieKey)) cookieBanner.hidden = false;
+  const saveCookieChoice = choice => {
+    localStorage.setItem(cookieKey, choice);
+    cookieBanner.hidden = true;
+  };
+  $('#acceptCookies').addEventListener('click', () => saveCookieChoice('accepted'));
+  $('#rejectCookies').addEventListener('click', () => saveCookieChoice('necessary-only'));
+  $('#closeCookieInfo').addEventListener('click', () => closeModal($('#cookieModal')));
+
+  // Service cards can preselect the corresponding request form option.
+  $$('[data-service]').forEach(link => link.addEventListener('click', () => {
+    const select = $('[name="service"]');
+    const option = [...select.options].find(item => item.textContent === link.dataset.service);
+    if (option) select.value = option.value;
+  }));
+
+  // Mailto keeps the visitor in control; submission is not an automatic booking.
+  $('#requestForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    if (!$('#termsConsent').checked) return;
+    const data = new FormData(form);
+    const subject = encodeURIComponent('Nueva solicitud de proyecto — VANTERA');
+    const body = encodeURIComponent([
+      'Nueva solicitud recibida desde la web de VANTERA',
+      '',
+      'Nombre: ' + data.get('name'),
+      'Correo: ' + data.get('email'),
+      'Empresa: ' + (data.get('company') || 'No indicada'),
+      'Servicio: ' + data.get('service'),
+      'Presupuesto: ' + (data.get('budget') || 'Por definir'),
+      'Fecha ideal: ' + (data.get('date') || 'Por definir'),
+      '',
+      'Descripción:',
+      data.get('details'),
+      '',
+      'El usuario aceptó los términos y la política de privacidad en el formulario.'
+    ].join('\n'));
+    $('#formStatus').textContent = 'Tu aplicación de correo está preparada. Revisa el mensaje y pulsa Enviar para completar la solicitud.';
+    window.location.href = 'mailto:juanselh.jje@gmail.com?subject=' + subject + '&body=' + body;
+  });
+})();
